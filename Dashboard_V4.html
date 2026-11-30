@@ -620,6 +620,7 @@ let lastLon=null;
 let lastTime=null;
 let speedBuffer=[];
 let currentNeedleAngle = -120;
+let targetNeedleAngle = -120;
     
 function bearing(lat1,lon1,lat2,lon2){
 
@@ -715,6 +716,25 @@ async function updateTemperature(lat, lon){
         console.log(e);
     }
 }
+
+  function animateNeedle(){
+
+    currentNeedleAngle +=
+    (
+      targetNeedleAngle -
+      currentNeedleAngle
+    ) * 0.08;
+
+    speedNeedle.style.transform =
+      `rotate(${currentNeedleAngle}deg)`;
+
+    requestAnimationFrame(
+      animateNeedle
+    );
+}
+
+animateNeedle();    
+    
 navigator.geolocation.watchPosition(
 
 function(pos){
@@ -769,17 +789,8 @@ kmh = 0;
  speedBig.textContent=
    kmh;
 
-const targetAngle =
+targetNeedleAngle =
    -120 + (kmh / 220) * 240;
-
-currentNeedleAngle +=
-(
- targetAngle -
- currentNeedleAngle
-) * 0.35;
-
-speedNeedle.style.transform =
-   `rotate(${currentNeedleAngle}deg)`;
 
 if(kmh > 8){
 
@@ -814,7 +825,8 @@ function(){
 
 {
  enableHighAccuracy:true,
- maximumAge:0
+ maximumAge:0,
+ timeout:1000
 }
 
 );
