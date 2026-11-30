@@ -107,12 +107,9 @@ box-shadow:
     
 .marker{
     position:absolute;
-    left:50%;
-    top:3%;
     width:3px;
-    height:14px;
     background:#d8cfb5;
-    transform-origin:center 150px;
+    z-index:5;
 }
 
 .number{
@@ -466,18 +463,41 @@ for(let speed=0;speed<=220;speed+=20){
 
 for(let i=0;i<60;i++){
 
-    const m=
+    const m =
     document.createElement("div");
 
-    m.className="marker";
+    m.className = "marker";
 
-    m.style.height=
-       i%5===0
-       ? "4%"
-       : "2%";
+    const angle =
+      (i*6-90) *
+      Math.PI/180;
 
-    m.style.transform=
-      `translateX(-50%) rotate(${i*6}deg)`;
+    const outer = 46;
+
+    const inner =
+      i%5===0
+      ? 40
+      : 43;
+
+    const x =
+      50 + outer*Math.cos(angle);
+
+    const y =
+      50 + outer*Math.sin(angle);
+
+    const deg =
+      i*6;
+
+    m.style.left = x+"%";
+    m.style.top  = y+"%";
+
+    m.style.height =
+      i%5===0
+      ? "14px"
+      : "8px";
+
+    m.style.transform =
+      `translate(-50%,-100%) rotate(${deg}deg)`;
 
     clock.appendChild(m);
 }
