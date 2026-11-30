@@ -302,19 +302,13 @@ box-shadow:
 
     position:absolute;
 
-    left:50%;
-
-    top:6%;
-
     width:3px;
 
     height:10px;
 
     background:#d8cfb5;
 
-    transform-origin:
-      center 140px;
-     z-index:10;
+    z-index:10;
 }
 
 .speed-label{
@@ -418,17 +412,35 @@ document.querySelectorAll(".clock")[0];
 for(let speed=0;speed<=220;speed+=20){
 
     const mark =
-    document.createElement("div");
+document.createElement("div");
 
-    mark.className = "speed-mark";
+mark.className = "speed-mark";
 
-    const angle =
-        -120 + (speed/220)*240;
+const angle =
+    -120 + (speed/220)*240;
 
-    mark.style.transform =
-        `translateX(-50%) rotate(${angle}deg)`;
+const rad =
+    (angle-90) *
+    Math.PI/180;
 
-    speedometer.appendChild(mark);
+const markRadius = 44;
+
+const x =
+    50 + markRadius*Math.cos(rad);
+
+const y =
+    50 + markRadius*Math.sin(rad);
+
+mark.style.left =
+    x + "%";
+
+mark.style.top =
+    y + "%";
+
+mark.style.transform =
+    `translate(-50%,-50%) rotate(${angle}deg)`;
+
+speedometer.appendChild(mark);
 
     if(speed <= 220){
 
