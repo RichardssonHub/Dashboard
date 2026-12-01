@@ -701,7 +701,7 @@ async function updateTemperature(lat, lon){
 
     const now = Date.now();
 
-    if(now - lastWeatherUpdate < 600000)
+    if(now - lastWeatherUpdate < 300000)
         return;
 
     lastWeatherUpdate = now;
@@ -733,7 +733,7 @@ async function updateTemperature(lat, lon){
     (
       targetNeedleAngle -
       currentNeedleAngle
-    ) * 0.08;
+    ) * 0.05;
 
     speedNeedle.style.transform =
       `rotate(${currentNeedleAngle}deg)`;
